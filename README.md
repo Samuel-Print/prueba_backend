@@ -10,7 +10,7 @@ API REST de usuarios hecha con Node.js, Express y MongoDB.
 ## Instalación
 1. Clona el repositorio: `git clone https://github.com/Samuel-Print/prueba_backend.git`
 2. Entra a la carpeta e instala dependencias: `npm i`
-3. Crea el archivo .env con la infomacion del archivo .env.example, debes remplazar 'usuario' por samuelmonsalve y ´contraseña´ por samuelmonsalve
+3. Crea el archivo `.env` copiando `.env.example` y coloca la cadena de conexion suministrada en el correo `MONGO_URI`.
 
 ## Ejecución
 - Producción: `npm start`
@@ -28,6 +28,7 @@ El servidor corre en `http://localhost:3000`.
 | GET | /usuarios/buscar?ciudad=Lima | Busca usuarios por ciudad |
 
 ## Ejemplo de body (POST / PUT)
+```
 {
   "nombre": "Pepito Perezz",
   "email": "perez@mail.com",
@@ -36,6 +37,7 @@ El servidor corre en `http://localhost:3000`.
     { "calle": "Av. Principal", "ciudad": "Lima", "pais": "Perú", "codigo_postal": "123456" }
   ]
 }
+```
 
 ## Validaciones y errores
 - 400: datos faltantes o inválidos, o ID mal formado

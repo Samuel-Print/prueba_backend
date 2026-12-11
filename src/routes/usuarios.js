@@ -20,6 +20,9 @@ const idValido = (req, res, next) => {
   next();
 };
 
+// Escapa caracteres especiales para que el texto del usuario no se interprete como regex
+const escaparRegex = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 router.post('/', async (req, res) => {
   try {
     const usuario = await Usuario.create(req.body);
@@ -27,12 +30,16 @@ router.post('/', async (req, res) => {
   } catch (err) { manejarError(err, res); }
 });
 
-// Debe ir ANTES de /:id
+
 router.get('/buscar', async (req, res) => {
   try {
     const { ciudad } = req.query;
-    if (!ciudad) return res.status(400).json({ error: 'El parámetro ciudad es requerido' });
-    const usuarios = await Usuario.find({ 'direcciones.ciudad': new RegExp(`^${ciudad}$`, 'i') });
+    if (!ciudad || typeof ciudad !== 'string') {
+      return res.status(400).json({ error: 'El parámetro ciudad es requerido' });
+    }
+    const usuarios = await Usuario.find({
+      'direcciones.ciudad': new RegExp(`^${escaparRegex(ciudad)}$`, 'i')
+    });
     res.json(usuarios);
   } catch (err) { manejarError(err, res); }
 });
@@ -42,7 +49,7 @@ router.get('/', async (req, res) => {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 100);
     const [usuarios, total] = await Promise.all([
-      Usuario.find().skip((page - 1) * limit).limit(limit),
+      Usuario.find().sort({ fecha_creacion: -1 }).skip((page - 1) * limit).limit(limit),
       Usuario.countDocuments()
     ]);
     res.json({ page, limit, total, totalPages: Math.ceil(total / limit), data: usuarios });

@@ -1,8 +1,8 @@
-//Para evitar problemas de DNS en Windows
-const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '1.1.1.1']);
-
 require('dotenv').config();
+if (process.env.DNS_SERVERS) {
+  require('node:dns').setServers(process.env.DNS_SERVERS.split(','));
+}
+
 const express = require('express');
 const mongoose = require('mongoose');
 const usuariosRoutes = require('./routes/usuarios');
