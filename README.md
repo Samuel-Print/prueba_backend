@@ -21,7 +21,7 @@ El servidor corre en `http://localhost:3000`.
 | Método | Ruta | Descripción |
 |--------|------|-------------|
 | POST | /usuarios | Crea un usuario |
-| GET | /usuarios | Lista usuarios (paginación: `?page=1&limit=10`) |
+| GET | /usuarios | Lista usuarios |
 | GET | /usuarios/:id | Obtiene un usuario por ID |
 | PUT | /usuarios/:id | Actualiza un usuario |
 | DELETE | /usuarios/:id | Elimina un usuario |
