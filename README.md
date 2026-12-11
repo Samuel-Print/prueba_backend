@@ -13,7 +13,7 @@ API REST de usuarios hecha con Node.js, Express y MongoDB.
 3. Crea el archivo `.env` copiando `.env.example` y coloca la cadena de conexion suministrada en el correo `MONGO_URI`.
 
 ## Ejecución
-- Producción: `npm start`
+- `npm start`
 
 El servidor corre en `http://localhost:3000`.
 
